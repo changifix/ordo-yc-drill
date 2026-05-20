@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordo Labs — YC Interview Drill</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0f0ee;
+    --muted: rgba(240,240,238,0.4);
+    --accent: #e8e2d4;
+    --danger: #ff4444;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  /* HEADER */
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    position: relative;
+  }
+
+  .logo-mark span {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--text);
+  }
+
+  .logo-mark span:nth-child(1) { width: 12px; height: 12px; top: 0; left: 8px; }
+  .logo-mark span:nth-child(2) { width: 12px; height: 12px; bottom: 0; left: 0; }
+  .logo-mark span:nth-child(3) { width: 12px; height: 12px; bottom: 0; right: 0; }
+
+  .logo-text {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .header-tag {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* SCREENS */
+  .screen { display: none; animation: fadeIn 0.2s ease; }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* INTRO */
+  .intro-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .intro-title {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .intro-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+
+  .mode-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .mode-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+
+  .mode-btn:hover { border-color: var(--border-hover); color: var(--text); }
+  .mode-btn.active { border-color: var(--text); color: var(--text); background: rgba(255,255,255,0.04); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 1rem;
+  }
+
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 28px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: opacity 0.15s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
+
+  /* QUESTION SCREEN */
+  .progress-track {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--text);
+    transition: width 0.4s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .q-counter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .q-cat {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .question-text {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  /* TIMER */
+  .timer-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .timer-num {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 500;
+    min-width: 52px;
+    letter-spacing: -0.02em;
+    transition: color 0.2s;
+  }
+
+  .timer-num.warn { color: var(--danger); }
+
+  .timer-track {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .timer-bar {
+    height: 100%;
+    background: var(--text);
+    border-radius: 1px;
+    transition: width 0.1s linear, background 0.2s;
+  }
+
+  .timer-bar.warn { background: var(--danger); }
+
+  /* ANSWER */
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.15s;
+    margin-bottom: 0.5rem;
+  }
+
+  textarea:focus { border-color: var(--border-hover); }
+  textarea::placeholder { color: rgba(240,240,238,0.2); }
+
+  .word-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .word-count.over { color: var(--danger); }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  /* FEEDBACK */
+  .feedback-block {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+  }
+
+  .feedback-text {
+    font-size: 14px;
+    color: rgba(240,240,238,0.65);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .sample-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .sample-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .sample-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .protip-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 2px solid rgba(255,255,255,0.35);
+    border-radius: 4px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .protip-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.4rem;
+  }
+
+  .protip-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(240,240,238,0.75);
+  }
+
+  /* DONE */
+  .done-block {
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .done-score {
+    font-family: var(--mono);
+    font-size: 72px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .done-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+
+  .done-msg {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  .done-btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2.5rem 0;
+  }
+
+  .kbd {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+    color: var(--muted);
+  }
+
+  .key-hint {
+    font-size: 11px;
+    color: rgba(240,240,238,0.2);
+    margin-top: 0.5rem;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .key-hint b {
+    color: rgba(240,240,238,0.4);
+    font-weight: 500;
+  }
+
+  .sample-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .sample-label-row .sample-label {
+    margin-bottom: 0;
+  }
+
+  .btn-edit {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+
+  .btn-edit:hover { color: var(--text); border-color: var(--border-hover); }
+  .btn-edit.active { color: var(--text); border-color: var(--border-hover); }
+
+  .sample-edit-box {
+    width: 100%;
+    min-height: 80px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    padding: 0.75rem;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--accent);
+    resize: none;
+    outline: none;
+    line-height: 1.7;
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  .session-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .session-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .session-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+  }
+
+  .saved-answer-indicator {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .saved-answer-indicator.has-saved {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .session-history {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .session-history-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .history-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .history-q {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-style: italic;
+  }
+
+  .history-a {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .history-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 0.35rem;
+  }
+
+  .clear-history-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    letter-spacing: 0.04em;
+    margin-top: 0.75rem;
+    transition: color 0.15s;
+  }
+
+  .clear-history-btn:hover { color: var(--danger); }
+
+  /* ── Manage screen ── */
+  .manage-section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .add-q-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .add-q-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .add-q-input:focus { border-color: var(--border-hover); }
+  .add-q-input::placeholder { color: rgba(240,240,238,0.2); }
+
+  .add-q-select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.65rem 1rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .add-q-textarea {
+    width: 100%;
+    min-height: 80px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.15s;
+  }
+
+  .add-q-textarea:focus { border-color: var(--border-hover); }
+  .add-q-textarea::placeholder { color: rgba(240,240,238,0.2); }
+
+  .q-manage-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .q-manage-item.disabled {
+    opacity: 0.45;
+  }
+
+  .q-manage-text {
+    flex: 1;
+  }
+
+  .q-manage-q {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 2px;
+  }
+
+  .q-manage-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .q-manage-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .btn-tiny {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-tiny:hover { color: var(--text); border-color: var(--border-hover); }
+  .btn-tiny.danger:hover { color: var(--danger); border-color: var(--danger); }
+
+  .toggle-switch {
+    width: 32px;
+    height: 18px;
+    background: var(--border);
+    border-radius: 9px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    border: none;
+    padding: 0;
+  }
+
+  .toggle-switch.on { background: rgba(255,255,255,0.5); }
+
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--bg);
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: left 0.2s;
+  }
+
+  .toggle-switch.on::after { left: 17px; }
+
+  .add-success {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    padding: 8px 0;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="site-header">
+    <img src="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//2Q==" alt="Ordo" style="height:40px;width:auto;border-radius:6px;" />
+    <span class="header-tag">YC Interview Drill</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-label">Summer 2026 · Interview prep</div>
+    <h1 class="intro-title">15 seconds.<br>One answer.</h1>
+    <p class="intro-sub">Rapid-fire drill for Friday's interview. Pick a mode, hit start, answer before the clock runs out.</p>
+
+    <div class="mode-row" id="mode-row">
+      <button class="mode-btn active" data-mode="all">All questions</button>
+      <button class="mode-btn" data-mode="core">Core</button>
+      <button class="mode-btn" data-mode="hard">Hard ones</button>
+      <button class="mode-btn" data-mode="team">Team</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">30</div>
+        <div class="stat-label">Questions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">15s</div>
+        <div class="stat-label">Per answer</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">10m</div>
+        <div class="stat-label">Real interview</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startDrill()">Start drill →</button>
+    <div id="saved-count-bar" style="margin-top:1.5rem;display:none">
+      <span class="session-label">Saved answers from last session:</span>
+      <span class="session-count" id="saved-count">0</span>
+      <button class="btn-ghost" style="font-size:11px;padding:4px 10px" onclick="viewHistory()">View</button>
+    </div>
+    <div style="margin-top:1rem">
+      <button class="btn-ghost" style="font-size:12px" onclick="showScreen('screen-manage')">Manage questions →</button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="screen" id="screen-question">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="q-meta">
+      <span class="q-counter" id="q-counter">1 / 30</span>
+      <span class="q-cat" id="q-cat">core</span>
+    </div>
+
+    <div class="question-text" id="q-text">Question goes here</div>
+
+    <div class="timer-block">
+      <div class="timer-num" id="timer">15</div>
+      <div class="timer-track">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+    </div>
+
+    <div class="saved-answer-indicator" id="saved-indicator">No saved answer for this question</div>
+    <textarea id="answer-box" placeholder="Type your answer..." oninput="updateWordCount()"></textarea>
+    <div class="word-count" id="word-count">0 words — target: under 40</div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-next" onclick="nextQ()">Next <span class="kbd">↵</span></button>
+      <button class="btn-ghost" id="btn-sample" onclick="showSample()">Sample <span class="kbd">S</span></button>
+      <button class="btn-ghost" id="btn-skip" onclick="skipQ()">Skip <span class="kbd">Space</span></button>
+    </div>
+    <div class="key-hint" id="key-hint">keyboard: <b>↵</b> next &nbsp;·&nbsp; <b>S</b> sample &nbsp;·&nbsp; <b>Space</b> skip &nbsp;·&nbsp; <b>Esc</b> home</div>
+
+    <div id="feedback-wrap" style="display:none">
+      <div class="feedback-block">
+        <div class="feedback-label">Tip</div>
+        <div class="feedback-text" id="feedback-text"></div>
+        <div class="sample-block" id="sample-wrap" style="display:none">
+          <div class="sample-label-row">
+            <span class="sample-label">Sample answer</span>
+            <button class="btn-edit" id="btn-edit-sample" onclick="toggleEditSample()">Edit</button>
+          </div>
+          <div class="sample-text" id="sample-text"></div>
+          <textarea class="sample-edit-box" id="sample-edit-box" style="display:none" oninput="saveSampleEdit()"></textarea>
+        </div>
+        <div class="protip-block" id="protip-wrap" style="display:none">
+          <div class="protip-label">⚡ YC pro tip</div>
+          <div class="protip-text" id="protip-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div class="screen" id="screen-done">
+    <div class="done-block">
+      <div class="intro-label">Session complete</div>
+      <div class="done-score" id="done-score">—</div>
+      <div class="done-label">on time</div>
+      <p class="done-msg" id="done-msg">Keep drilling.</p>
+      <div class="done-btn-row">
+        <button class="btn-primary" onclick="restartDrill()">Go again →</button>
+        <button class="btn-ghost" onclick="goHome()">Change mode</button>
+      </div>
+    </div>
+    <div class="session-history">
+      <div class="session-history-label">This session — your answers</div>
+      <div id="history-list"></div>
+      <button class="clear-history-btn" onclick="clearHistory()">Clear all saved answers</button>
+    </div>
+  </div>
+
+  <!-- MANAGE QUESTIONS -->
+  <div class="screen" id="screen-manage">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <div>
+        <div class="intro-label">Question bank</div>
+        <h2 style="font-size:22px;font-weight:300;letter-spacing:-0.02em">Manage questions</h2>
+      </div>
+      <button class="btn-ghost" onclick="showScreen('screen-intro')">← Back</button>
+    </div>
+
+    <div style="margin-bottom:2rem">
+      <div class="manage-section-label">Add a new question</div>
+      <div class="add-q-form">
+        <input type="text" id="new-q-text" placeholder="Question..." class="add-q-input" />
+        <select id="new-q-cat" class="add-q-select">
+          <option value="core">core</option>
+          <option value="team">team</option>
+          <option value="hard">hard</option>
+        </select>
+        <textarea id="new-q-sample" placeholder="Sample answer..." class="add-q-textarea"></textarea>
+        <textarea id="new-q-tip" placeholder="Tip (format / delivery)..." class="add-q-textarea" style="min-height:60px"></textarea>
+        <textarea id="new-q-protip" placeholder="YC pro tip (what are they really testing)..." class="add-q-textarea" style="min-height:60px"></textarea>
+        <button class="btn-primary" onclick="addCustomQuestion()" style="margin-top:0.5rem">Add question</button>
+      </div>
+    </div>
+
+    <div class="manage-section-label" style="margin-bottom:0.75rem">Custom questions <span id="custom-count" style="color:var(--muted)"></span></div>
+    <div id="custom-q-list"></div>
+
+    <div class="manage-section-label" style="margin-top:2rem;margin-bottom:0.75rem">Built-in questions</div>
+    <div id="builtin-q-list"></div>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  { q: "So what are you working on?", cat: "core", sample: "Labs spend weeks turning raw instrument data into reports — Excel, ad-hoc scripts, Word templates. The same broken workflow, 50+ times a year. Ordo automates it. Upload your files, describe your workflow in plain English, and an AI agent builds a reproducible pipeline that fills your report template automatically — with source citations on every value. Minutes instead of weeks.", tip: "Lead with the problem, land the punchline. 'Minutes instead of weeks' is your closer.", protip: "This is question #1 every single time. One person answers it — don't talk over each other. Practice it until it takes exactly 20 seconds. If the partners interrupt you mid-answer, that's good — it means they're engaged. Go with it." },
+  { q: "How will you make money?", cat: "core", sample: "Monthly SaaS. €1,500/month for small labs, €3,500 for mid-size. Two labs signed LOIs at exactly those prices before we had a product — so the pricing is validated, not guessed. 800 bioanalytical CROs globally run this workflow. At 15% penetration that's €2.6M ARR. Pharma sponsors are 5-10x the ACV.", tip: "Price, validation, then the market math. In that order.", protip: "YC wants to know the number immediately. Don't build to it. Say '€1,500/month' in the first sentence. The validation — LOIs at those exact prices — is what turns a number into a fact. Don't skip it." },
+  { q: "How do you know people want this?", cat: "core", sample: "We built an LC-MS engine at a hackathon inside a Stockholm research lab. Watching researchers spend hours manually processing data after every run — that's where Ordo started. We talked to 15 labs. Every single one had the same problem. Two lab CEOs are now our advisors, sharing real anonymized data. We have signed LOIs from Nordic Bioanalysis and Svea Vaccin — the largest vaccine chain in the Nordics. Both signed before we had a live product.", tip: "Origin story is strong — use it. Then land on the LOIs.", protip: "The strongest signal you have is 'signed LOIs before we had a product.' Lead with the story, close on the proof. Partners will follow up on David Pekar and Leo — know those conversations cold." },
+  { q: "Who are your competitors?", cat: "core", sample: "Benchling, Dotmatics, and legacy LIMS platforms. They store lab data. None of them automate what happens after the data exists. Scientists using Benchling today still export to Excel and fill Word templates by hand. Benchling knows this — they haven't fixed it because they're a data storage company, not a workflow company.", tip: "Name them, then say the one thing they don't do. That's your gap.", protip: "Never trash competitors — describe what they are, not that they're bad. The key move is 'they store data, we automate what happens after.' That's the gap. Don't get defensive if they push back on Benchling — show you've studied them." },
+  { q: "What do you understand that others don't?", cat: "core", sample: "The bottleneck isn't the science. It's the 30 to 50 hours of manual work after every run. Nobody has built the layer between raw instrument output and a finished report. And regulated labs don't want black-box AI — they want deterministic AI. Every step traceable, human-approved, audit-ready. That disqualifies most general-purpose tools and is a moat once you've built for it.", tip: "This is from your application word-for-word. Know it cold.", protip: "This is the most important question in the interview. YC is looking for a genuine insight — not a feature list. 'The bottleneck is the 30-50 hours after the run' is your insight. Say it slowly. Let it land. Don't rush to the product." },
+  { q: "Why isn't someone already doing this?", cat: "core", sample: "LLMs can now write the processing scripts each study needs — that's what makes this possible today and not five years ago. And most AI tools are black boxes. Regulated labs won't touch them. Building for determinism and traceability from day one is hard. Most teams skip it.", tip: "Two reasons: LLMs unlocked it, and compliance requirements are a moat most skip.", protip: "YC calls this the 'why now' question. It has to be crisp. Two things converged: LLMs made the technical part possible, and compliance pressure made it urgent. If you can only say one — say LLMs. That's the unlock everyone understands." },
+  { q: "Have you raised funding?", cat: "core", sample: "No outside funding. Two signed LOIs totalling €60K ARR. First pilot starting this month.", tip: "Short. The LOIs are your proof point — let them land.", protip: "Don't apologize for not having raised. Flip it — you have LOIs worth €60K ARR without spending a cent on sales or capital. That's a strength, not a gap. Say it like it's a badge." },
+  { q: "How much does it cost to acquire a customer?", cat: "core", sample: "Right now, zero. We talked to 15 labs, two became advisors, two signed LOIs. That's the playbook for the first 10 customers — direct, referral-driven, no spend.", tip: "You don't have CAC data yet. That's fine. Frame it as intentional direct sales.", protip: "You have no formal CAC yet and that's fine at this stage. What matters is showing you have a repeatable motion — talk to labs, map their workflow, show them the problem. That's a sales process, not luck." },
+  { q: "Who is your first paying customer?", cat: "core", sample: "David Pekar, CEO of Lablytica — a bioanalytical CRO running 50 reports a year, each taking several weeks. He's been shaping the product with us, shared anonymized real data, and the pilot starts this month.", tip: "Name, company, volume, context. Specific always beats vague.", protip: "Name always beats 'a CRO in Stockholm.' David Pekar, Lablytica, 50 reports a year. Partners may ask follow-up questions about the relationship — know it well. If they ask 'is he paying yet?' be straight: pilot starting this month, LOI signed." },
+  { q: "How big is the opportunity?", cat: "core", sample: "800+ bioanalytical CROs globally running the same broken workflow. At 15% penetration that's €2.6M ARR. The expansion play is pharma sponsors — the same organizations paying CROs to produce these reports, at 5-10x the ACV.", tip: "This is your bottom-up from the application. Use it exactly.", protip: "YC hates vague TAM slides. Bottom-up math is what they respect: 800 CROs × price × penetration rate = a real number. Know your math cold so you can answer follow-up variations: 'what about 5% penetration?' '50%?' Don't fumble the arithmetic." },
+  { q: "How will you get users?", cat: "core", sample: "Direct sales first. We go into labs, map their current workflow, show exactly where time is being lost. That's how we got the first two. The bioanalytical CRO world is small and tight-knit — one good case study travels fast.", tip: "Concrete motion, not a strategy deck. Show you've already done it.", protip: "Show the motion is already working — you didn't do a mass outreach, you went into labs and watched the problem. That's founder-led sales done right. Don't say 'we'll do content marketing' or 'we'll attend conferences' — that's future tense and vague." },
+  { q: "What's your burn rate?", cat: "core", sample: "Very low. Three technical founders, no outside salaries, self-hosted on our own server cluster. We move to cloud once we have paying customers. Runway is not the constraint right now.", tip: "The self-hosted server line is from your application — it shows scrappiness.", protip: "Know your actual monthly spend before Friday. Even if it's tiny — have a number. 'Very low' is fine but if they push 'how many months of runway?' you need a real answer. Self-hosting your own cluster while pre-revenue is a strong scrappiness signal — use it." },
+  { q: "What's next for the product?", cat: "core", sample: "Right now — nail the core CRO workflow. Data ingestion, pipeline execution, template report generation with full traceability. Once that's proven, direct instrument integrations so data pulls automatically. Long-term, Ordo is the next-generation LIMS — AI-native from the ground up, replacing the legacy systems labs are stuck with today.", tip: "Near-term concrete, long-term vision. Don't open with the LIMS play.", protip: "Structure this as: immediate (90 days), medium (post-YC), long-term (the vision). Partners want to see you're focused now and ambitious later — not the reverse. The LIMS vision is compelling but only lands after you've shown you know what you're doing first." },
+  { q: "If you succeed, what do you expand into?", cat: "core", sample: "Pharma sponsors are the immediate move — same problem, 5-10x ACV. Then broader regulated lab verticals: food testing, water testing, environmental. The workflow is structurally identical. We go deep in bioanalytical CROs first because the pain is acute and the volume is high.", tip: "Logical sequencing shows you've thought through the GTM, not just the vision.", protip: "This question is a test of whether you're building a business or a feature. The right answer shows sequenced expansion with a reason for the sequence — not a brainstorm. Pharma sponsors first because same problem, 5-10x price. That's strategy." },
+  { q: "Who is the boss?", cat: "team", sample: "Sebastian is CEO. Adam owns engineering — he's been full-time since day one. Kristina owns commercial and domain. We've been building together five years. We know our lanes.", tip: "Clear and fast. Don't over-explain the dynamic.", protip: "They ask this to see if there's ambiguity or tension. The fastest, most confident answer wins. If you hesitate or look at each other, that's a yellow flag. Sebastian answers this one. One sentence." },
+  { q: "Will your team stick together?", cat: "team", sample: "We've known each other five years, travelled to Vietnam together, built things together. Adam's been full-time the whole way. Sebastian and Kristina go fully full-time in June — before the batch starts. This is the only thing that matters to us.", tip: "'This is the only thing that matters to us' — that line is from your application. Use it.", protip: "YC knows 50% of startups fail due to co-founder conflict. They're stress-testing the relationship. The strongest signal is time — five years, real shared history. Don't oversell the harmony. Just show the track record." },
+  { q: "Who in your team does what?", cat: "team", sample: "Adam and Sebastian write all the code — no outside engineers. Kristina handles commercial, customer relationships, and domain. She co-founded a pharma tech company before this so she's been inside the industry we're disrupting.", tip: "Roles first, then the one credibility line for each.", protip: "The key detail here: no outside engineers, all code is founder-written. That's a trust signal for YC — it means you move fast and there's no dependency risk. Each person should be able to answer what they own in one sentence without the others jumping in." },
+  { q: "What domain expertise do you have?", cat: "team", sample: "Kristina co-founded a pharma tech company — she piloted with the Uganda National Drug Authority at 20. Sebastian built the LC-MS data engine at the hackathon that became Ordo. Adam's consultancy had YC-backed startups and regulated fintechs as clients.", tip: "Specific achievements beat generic claims. Uganda, Handelsbanken, YC clients — use them.", protip: "The question is really 'why are you three the people to win this?' Lean on specifics: Uganda pilot, Handelsbanken quant models, the LC-MS hackathon. These aren't credentials — they're proof you've already done hard things in adjacent domains." },
+  { q: "What systems have you hacked?", cat: "team", sample: "Adam reverse-engineered Betapet at 16 to build a better bot, and wrote a neural net from scratch the same year. Sebastian built live quant models at Handelsbanken touching real FX markets. Kristina ran a tutoring business to 500K SEK ARR at 15.", tip: "Ages and numbers make these stories land. Don't soften them.", protip: "YC loves founder resourcefulness. This question is about whether you're the kind of people who figure things out. The Betapet story and the 500K SEK ARR at 15 are both excellent — they show hacker mentality before it was professional. Don't undersell them." },
+  { q: "How did your team meet?", cat: "team", sample: "Sebastian and Adam met on their first day at KTH and lived in the same corridor. Kristina met Sebastian through hackathons. We've been building things together ever since. Ordo started at a lab in Stockholm — we entered a hackathon, built a tool to process lab data, and won.", tip: "The corridor line and the hackathon win are both in your application. Use them.", protip: "The story arc matters here: met at KTH, built things together, won a hackathon inside the exact industry you're now disrupting. That's not a coincidence — it's founder-market fit. Tell it that way." },
+  { q: "What's your biggest mistake?", cat: "hard", sample: "Early on we were trying to build for too many lab types at once — wet labs, clinical diagnostics, academic research. We spread the problem definition too thin. The strategy session that locked us onto bioanalytical CROs as the beachhead was the turning point.", tip: "Real, specific, and already fixed. That's the right shape for this answer.", protip: "Partners can smell a fake mistake. 'We worked too hard' or 'we were too ambitious' won't cut it. Give them the real one — too broad early, fixed it by narrowing. Shows self-awareness and the ability to course-correct. That's what they're testing." },
+  { q: "What will you do if we don't fund you?", cat: "hard", sample: "Keep building. Two pilots starting, two LOIs signed, product works. We're three months in and already have €60K ARR committed. YC accelerates the trajectory — it doesn't define whether we exist.", tip: "Confident, not defensive. The numbers do the talking.", protip: "This is a conviction test. The wrong answer is 'we'd really struggle' or 'we'd have to reconsider.' The right answer shows you're building regardless — YC is the accelerant, not the fuel. Say it like you mean it and move on." },
+  { q: "Someone just showed us something exactly like this. What else do you have?", cat: "hard", sample: "If they're building deterministic, auditable AI for regulated labs with full traceability — we'd love to see it. That's a very specific constraint most teams skip. The hard part isn't the pipeline, it's building something a GLP lab will actually trust and put in an audit.", tip: "Don't panic. Reframe it as a hard problem most people underestimate.", protip: "This is a pressure test, probably not true. Don't flinch. Don't suddenly try to pivot or add features on the spot. Hold your ground and redirect to what makes this genuinely hard — GLP compliance, determinism, audit trails. That's not a feature, it's a moat." },
+  { q: "Six months from now, what's your biggest problem?", cat: "hard", sample: "Converting pilots to paid contracts at scale and building a repeatable sales motion. The first two are in motion. The hard problem is getting from two to ten without the process falling apart.", tip: "Honest and forward-looking. Shows you're already thinking past the current stage.", protip: "Partners love founders who think ahead honestly. The trap is saying 'we'll have so many customers we won't know what to do' — that's not an answer. Show you know the real bottleneck: sales motion, not product. It shows maturity." },
+  { q: "What's the hardest thing about what you're building?", cat: "hard", sample: "Trust. Regulated labs won't accept black-box AI — every step has to be traceable and human-approved. That's not a feature, it's a constraint that shapes every product decision. Most AI tools don't build for it. We had to from day one.", tip: "The trust/compliance angle is your real moat. Say it like you mean it.", protip: "Don't say the tech is the hard part — that makes it sound like a research project. The hard part is making regulated labs trust software enough to put it in a GLP audit. That's a sales and product problem in one. Partners will respect that framing." },
+  { q: "Why will you succeed?", cat: "hard", sample: "We started inside the problem — we built the first version at a hackathon in a real lab. Talked to 15 labs, got two CEOs to become advisors, got two to sign LOIs before launch. We're technical enough to build fast and domain-grounded enough to build the right thing. And the timing is right — LLMs made this possible and compliance pressure made it urgent.", tip: "Evidence first. Confidence follows from the facts, not the other way around.", protip: "Don't open with 'we're the best team' or 'we're passionate.' Open with the facts: built at a hackathon inside the industry, 15 labs interviewed, LOIs signed before launch. Let the evidence make the case. Confidence without evidence is just noise." },
+  { q: "What obstacles will you face?", cat: "hard", sample: "Trust and procurement speed. We solve trust by being fully deterministic and transparent — no black boxes. We solve procurement by delivering a measurable result in the pilot fast, so the internal champion has something concrete to show their QA team.", tip: "Name the real obstacles. Show you've thought through each one specifically.", protip: "YC is more impressed by candid discussion of real obstacles than confident dismissal of them. Name two real ones. Show you have a plan for each. If you act like there are no obstacles, they'll think you haven't thought it through." },
+  { q: "Are you open to changing your idea?", cat: "hard", sample: "On tactics, yes — we already rewrote a customer LOI based on their feedback, reframed the whole engagement as a pilot. But the thesis doesn't change: the layer between raw instrument data and a finished, traceable report is broken, and nobody has fixed it.", tip: "Flexible on execution, firm on thesis. That's the right balance.", protip: "This is a test of rigidity vs. adaptability. The ideal answer: 'yes on how, no on what.' Show a real example of changing tactics — the Nordic Bioanalysis LOI reframe is perfect. Then hold the thesis. That shows you listen without being spineless." },
+  { q: "Would you relocate to Silicon Valley?", cat: "hard", sample: "Yes. We want to be where things move fast — that's literally why we applied.", tip: "One sentence. Don't overthink it.", protip: "Just say yes. Any hesitation here is a red flag for partners. You don't need to explain the visa logistics or housing situation. Yes, full stop. Move on." },
+  { q: "Will you reincorporate as a US company?", cat: "hard", sample: "Yes, whatever structure makes sense for YC and US investors.", tip: "Just say yes.", protip: "Same as relocation. Don't over-explain Swedish corporate law or ask clarifying questions. The answer is yes. One second, move on." }
+];
+
+let questions = [];
+let current = 0;
+let timerInterval = null;
+let secs = 15;
+let mode = 'all';
+let onTime = 0;
+let sessionAnswers = [];
+let editingMode = false;
+
+// ── Storage helpers ──────────────────────────────────────────
+const STORAGE_KEY = 'ordo_yc_answers';
+const SAMPLE_KEY  = 'ordo_yc_samples';
+
+function loadSavedAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+}
+
+function saveAnswer(q, answer) {
+  if (!answer.trim()) return;
+  const all = loadSavedAnswers();
+  if (!all[q]) all[q] = [];
+  all[q].unshift({ answer, ts: new Date().toLocaleString() });
+  if (all[q].length > 5) all[q] = all[q].slice(0, 5);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+}
+
+function loadCustomSamples() {
+  try { return JSON.parse(localStorage.getItem(SAMPLE_KEY) || '{}'); } catch { return {}; }
+}
+
+function saveCustomSample(q, text) {
+  const all = loadCustomSamples();
+  all[q] = text;
+  localStorage.setItem(SAMPLE_KEY, JSON.stringify(all));
+}
+
+function getEffectiveSample(q) {
+  const customs = loadCustomSamples();
+  return customs[q.q] !== undefined ? customs[q.q] : q.sample;
+}
+
+function clearHistory() {
+  if (!confirm('Clear all saved answers?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderHistory();
+  updateSavedCountBar();
+}
+
+// ── Mode buttons ─────────────────────────────────────────────
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+  });
+});
+
+// ── Keyboard shortcuts ────────────────────────────────────────
+document.addEventListener('keydown', (e) => {
+  const screen = document.querySelector('.screen.active').id;
+  if (screen !== 'screen-question') return;
+
+  const tag = document.activeElement.tagName.toLowerCase();
+  const isTyping = tag === 'textarea' || tag === 'input';
+
+  if (e.key === 'Escape') { clearInterval(timerInterval); goHome(); return; }
+
+  if (isTyping && e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    nextQ();
+    return;
+  }
+
+  if (!isTyping) {
+    if (e.key === 'Enter') { e.preventDefault(); nextQ(); }
+    else if (e.key === ' ') { e.preventDefault(); skipQ(); }
+    else if (e.key === 's' || e.key === 'S') { e.preventDefault(); showSample(); }
+  }
+});
+
+// ── Shuffle ───────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ── Drill flow ────────────────────────────────────────────────
+function startDrill() {
+  const filtered = mode === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === mode);
+  questions = shuffle(filtered.length ? filtered : QUESTIONS);
+  current = 0; onTime = 0; sessionAnswers = [];
+  showScreen('screen-question');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[current];
+  editingMode = false;
+
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-counter').textContent = `${current + 1} / ${questions.length}`;
+  document.getElementById('q-cat').textContent = q.cat;
+  document.getElementById('progress').style.width = (current / questions.length * 100) + '%';
+  document.getElementById('word-count').textContent = '0 words — target: under 40';
+  document.getElementById('word-count').className = 'word-count';
+  document.getElementById('feedback-wrap').style.display = 'none';
+  document.getElementById('sample-wrap').style.display = 'none';
+  document.getElementById('protip-wrap').style.display = 'none';
+  document.getElementById('sample-text').style.display = 'block';
+  document.getElementById('sample-edit-box').style.display = 'none';
+
+  const btnEdit = document.getElementById('btn-edit-sample');
+  if (btnEdit) { btnEdit.textContent = 'Edit'; btnEdit.classList.remove('active'); }
+
+  // Load saved answer for this question
+  const saved = loadSavedAnswers();
+  const qSaved = saved[q.q];
+  if (qSaved && qSaved.length > 0) {
+    document.getElementById('answer-box').value = qSaved[0].answer;
+    const ind = document.getElementById('saved-indicator');
+    ind.textContent = `↑ Last answer loaded — ${qSaved[0].ts}`;
+    ind.className = 'saved-answer-indicator has-saved';
+    updateWordCount();
+  } else {
+    document.getElementById('answer-box').value = '';
+    const ind = document.getElementById('saved-indicator');
+    ind.textContent = 'No saved answer for this question';
+    ind.className = 'saved-answer-indicator';
+  }
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  secs = 15;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    secs--;
+    updateTimerUI();
+    if (secs <= 0) { clearInterval(timerInterval); timeUp(); }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const warn = secs <= 5;
+  const el = document.getElementById('timer');
+  const bar = document.getElementById('timer-bar');
+  el.textContent = secs;
+  el.className = 'timer-num' + (warn ? ' warn' : '');
+  bar.style.width = (secs / 15 * 100) + '%';
+  bar.className = 'timer-bar' + (warn ? ' warn' : '');
+}
+
+function timeUp() { showFeedback(); }
+
+function nextQ() {
+  clearInterval(timerInterval);
+  const answer = document.getElementById('answer-box').value;
+  const q = questions[current];
+
+  if (secs > 0) onTime++;
+
+  // Save answer
+  if (answer.trim()) {
+    saveAnswer(q.q, answer);
+    sessionAnswers.push({ q: q.q, a: answer, ts: new Date().toLocaleString() });
+  }
+
+  current++;
+  if (current >= questions.length) { showDone(); return; }
+  loadQuestion();
+}
+
+function skipQ() {
+  clearInterval(timerInterval);
+  current++;
+  if (current >= questions.length) { showDone(); return; }
+  loadQuestion();
+}
+
+function showSample() {
+  clearInterval(timerInterval);
+  showFeedback();
+  const q = questions[current];
+  const effectiveSample = getEffectiveSample(q);
+  document.getElementById('sample-wrap').style.display = 'block';
+  document.getElementById('sample-text').textContent = effectiveSample;
+  document.getElementById('sample-edit-box').value = effectiveSample;
+  document.getElementById('protip-wrap').style.display = 'block';
+  document.getElementById('protip-text').textContent = q.protip;
+}
+
+function showFeedback() {
+  const q = questions[current];
+  document.getElementById('feedback-text').textContent = q.tip;
+  document.getElementById('feedback-wrap').style.display = 'block';
+}
+
+// ── Editable sample ───────────────────────────────────────────
+function toggleEditSample() {
+  editingMode = !editingMode;
+  const btn = document.getElementById('btn-edit-sample');
+  const display = document.getElementById('sample-text');
+  const editor = document.getElementById('sample-edit-box');
+
+  if (editingMode) {
+    display.style.display = 'none';
+    editor.style.display = 'block';
+    editor.focus();
+    btn.textContent = 'Save';
+    btn.classList.add('active');
+  } else {
+    const newText = editor.value.trim();
+    if (newText) {
+      saveCustomSample(questions[current].q, newText);
+      display.textContent = newText;
+    }
+    display.style.display = 'block';
+    editor.style.display = 'none';
+    btn.textContent = 'Edit';
+    btn.classList.remove('active');
+  }
+}
+
+function saveSampleEdit() {
+  // Live save as they type
+  const text = document.getElementById('sample-edit-box').value;
+  if (text.trim()) saveCustomSample(questions[current].q, text);
+}
+
+// ── Word count ────────────────────────────────────────────────
+function updateWordCount() {
+  const words = document.getElementById('answer-box').value.trim().split(/\s+/).filter(w => w).length;
+  const el = document.getElementById('word-count');
+  el.textContent = `${words} words — target: under 40`;
+  el.className = 'word-count' + (words > 50 ? ' over' : '');
+}
+
+// ── Done screen ───────────────────────────────────────────────
+function showDone() {
+  const pct = Math.round((onTime / questions.length) * 100);
+  document.getElementById('done-score').textContent = pct + '%';
+  document.getElementById('done-msg').textContent = pct >= 70
+    ? "You're ready. Keep it this sharp on Friday."
+    : "Keep drilling. Answers need to come faster.";
+  renderHistory();
+  showScreen('screen-done');
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (!list) return;
+  const all = loadSavedAnswers();
+  const keys = Object.keys(all);
+  if (!keys.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--muted)">No saved answers yet.</p>';
+    return;
+  }
+  list.innerHTML = keys.map(q => {
+    const latest = all[q][0];
+    return `<div class="history-item">
+      <div class="history-q">${q}</div>
+      <div class="history-a">${latest.answer}</div>
+      <div class="history-meta">${latest.ts} &nbsp;·&nbsp; ${all[q].length} saved version${all[q].length > 1 ? 's' : ''}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateSavedCountBar() {
+  const all = loadSavedAnswers();
+  const count = Object.keys(all).length;
+  const bar = document.getElementById('saved-count-bar');
+  const countEl = document.getElementById('saved-count');
+  if (bar && countEl) {
+    countEl.textContent = count;
+    bar.style.display = count > 0 ? 'flex' : 'none';
+  }
+}
+
+function viewHistory() {
+  renderHistory();
+  showScreen('screen-done');
+}
+
+function restartDrill() { startDrill(); }
+function goHome() {
+  updateSavedCountBar();
+  showScreen('screen-intro');
+}
+
+// Init
+updateSavedCountBar();
+
+// ── Custom questions storage ──────────────────────────────────
+const CUSTOM_Q_KEY   = 'ordo_yc_custom_q';
+const DISABLED_Q_KEY = 'ordo_yc_disabled_q';
+
+function loadCustomQuestions() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_Q_KEY) || '[]'); } catch { return []; }
+}
+
+function saveCustomQuestions(arr) {
+  localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(arr));
+}
+
+function loadDisabledQuestions() {
+  try { return JSON.parse(localStorage.getItem(DISABLED_Q_KEY) || '[]'); } catch { return []; }
+}
+
+function saveDisabledQuestions(arr) {
+  localStorage.setItem(DISABLED_Q_KEY, JSON.stringify(arr));
+}
+
+function getAllActiveQuestions() {
+  const disabled = loadDisabledQuestions();
+  const customs  = loadCustomQuestions();
+  const builtin  = QUESTIONS.filter(q => !disabled.includes(q.q));
+  return [...builtin, ...customs];
+}
+
+// Override startDrill to use active questions
+const _origStartDrill = startDrill;
+startDrill = function() {
+  const all = getAllActiveQuestions();
+  const filtered = mode === 'all' ? all : all.filter(q => q.cat === mode);
+  questions = shuffle(filtered.length ? filtered : all);
+  current = 0; onTime = 0; sessionAnswers = [];
+  showScreen('screen-question');
+  loadQuestion();
+};
+
+// ── Add question ──────────────────────────────────────────────
+function addCustomQuestion() {
+  const qText    = document.getElementById('new-q-text').value.trim();
+  const cat      = document.getElementById('new-q-cat').value;
+  const sample   = document.getElementById('new-q-sample').value.trim();
+  const tip      = document.getElementById('new-q-tip').value.trim();
+  const protip   = document.getElementById('new-q-protip').value.trim();
+
+  if (!qText) { alert('Question text is required.'); return; }
+
+  const newQ = {
+    q: qText,
+    cat,
+    sample: sample || '—',
+    tip: tip || '—',
+    protip: protip || '—',
+    custom: true
+  };
+
+  const existing = loadCustomQuestions();
+  existing.push(newQ);
+  saveCustomQuestions(existing);
+
+  // Clear form
+  document.getElementById('new-q-text').value = '';
+  document.getElementById('new-q-sample').value = '';
+  document.getElementById('new-q-tip').value = '';
+  document.getElementById('new-q-protip').value = '';
+
+  renderManageScreen();
+}
+
+function deleteCustomQuestion(idx) {
+  if (!confirm('Delete this question?')) return;
+  const existing = loadCustomQuestions();
+  existing.splice(idx, 1);
+  saveCustomQuestions(existing);
+  renderManageScreen();
+}
+
+function toggleBuiltinQuestion(qText) {
+  const disabled = loadDisabledQuestions();
+  const i = disabled.indexOf(qText);
+  if (i === -1) disabled.push(qText);
+  else disabled.splice(i, 1);
+  saveDisabledQuestions(disabled);
+  renderManageScreen();
+}
+
+// ── Render manage screen ──────────────────────────────────────
+function renderManageScreen() {
+  const customs  = loadCustomQuestions();
+  const disabled = loadDisabledQuestions();
+
+  // Custom count
+  const countEl = document.getElementById('custom-count');
+  if (countEl) countEl.textContent = customs.length ? `(${customs.length})` : '';
+
+  // Custom questions list
+  const customList = document.getElementById('custom-q-list');
+  if (customList) {
+    if (!customs.length) {
+      customList.innerHTML = '<p style="font-size:13px;color:var(--muted);margin-bottom:1rem">No custom questions yet.</p>';
+    } else {
+      customList.innerHTML = customs.map((q, i) => `
+        <div class="q-manage-item">
+          <div class="q-manage-text">
+            <div class="q-manage-q">${q.q}</div>
+            <div class="q-manage-meta">${q.cat} &nbsp;·&nbsp; custom</div>
+          </div>
+          <div class="q-manage-actions">
+            <button class="btn-tiny danger" onclick="deleteCustomQuestion(${i})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Built-in questions list
+  const builtinList = document.getElementById('builtin-q-list');
+  if (builtinList) {
+    builtinList.innerHTML = QUESTIONS.map((q, i) => {
+      const isDisabled = disabled.includes(q.q);
+      return `
+        <div class="q-manage-item ${isDisabled ? 'disabled' : ''}">
+          <div class="q-manage-text">
+            <div class="q-manage-q">${q.q}</div>
+            <div class="q-manage-meta">${q.cat}</div>
+          </div>
+          <div class="q-manage-actions">
+            <button class="toggle-switch ${isDisabled ? '' : 'on'}" onclick="toggleBuiltinQuestion('${q.q.replace(/'/g, "\'")}')"></button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// Patch showScreen to render manage screen on open
+const _origShowScreen = showScreen;
+showScreen = function(id) {
+  _origShowScreen(id);
+  if (id === 'screen-manage') renderManageScreen();
+};
+</script>
+</body>
+</html>
